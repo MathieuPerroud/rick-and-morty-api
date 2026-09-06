@@ -5,12 +5,7 @@ plugins {
     id("dev.xnative.kmp-library")
 }
 
-kmpLibrary(
-    common = {
-        implementation(libs.compose.runtime)
-        implementation(project(":core:navigation"))
-    }
-)
+kmpLibrary()
 
 kotlin {
     android {

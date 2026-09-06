@@ -7,12 +7,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavKey
-import kotlinx.serialization.Serializable
 
 /**
  * Temporary startup destination displayed while app wiring is initialized.
  */
-@Serializable
 object Splash : NavKey {
 
     @Composable

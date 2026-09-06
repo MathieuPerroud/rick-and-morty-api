@@ -26,7 +26,6 @@ interface AppContracts {
      * Holds app-level navigation state and the router bound to it.
      */
     data class UiState(
-//        val graphs: List<Graph> = emptyList(),
         val backStack: NavBackStack<NavKey> = NavBackStack(Splash),
         val router: Router = AppRouter(backStack)
     )
@@ -48,8 +47,6 @@ class AppViewModel :
     val state: StateFlow<AppContracts.UiState>
         get() = _state
 
-//    private val charactersGraph: CharactersGraph by inject()
-//    private val episodesGraph: EpisodesGraph by inject()
     private val charactersNavigation: CharactersNavigation by inject()
 
     private val routerModule = module {
@@ -59,12 +56,6 @@ class AppViewModel :
     init {
         loadKoinModules(routerModule)
         loadKoinModules(navigationModule)
-
-//        _state.update {
-//            it.copy(
-//                graphs = listOf(charactersGraph, episodesGraph)
-//            )
-//        }
 
         viewModelScope.launch {
             delay(300)

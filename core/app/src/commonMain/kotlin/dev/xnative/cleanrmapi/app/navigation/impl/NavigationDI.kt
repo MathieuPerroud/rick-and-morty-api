@@ -1,6 +1,5 @@
 package dev.xnative.cleanrmapi.app.navigation.impl
 
-import dev.xnative.cleanrmapi.episodes.navigation.EpisodesGraph
 import dev.xnative.cleanrmapi.episodes.presentation.navigation.EpisodesNavigation
 import org.koin.dsl.module
 import dev.xnative.cleanrmapi.episodes.navigation.EpisodesNavigation as LegacyEpisodesNavigation
@@ -12,5 +11,4 @@ import dev.xnative.cleanrmapi.episodes.navigation.EpisodesNavigation as LegacyEp
 internal val navigationModule = module {
     factory<EpisodesNavigation> { EpisodesNavigationImpl(router = get()) }
     factory<LegacyEpisodesNavigation> { EpisodesNavigationImpl(router = get()) }
-    single<EpisodesGraph> { EpisodesGraphImpl() }
 }

@@ -12,13 +12,9 @@ kmpLibrary(
     common = {
         implementation(project.dependencies.platform(libs.koin.bom))
 
-        implementation(project(":features:episodes:navigation"))
-        implementation(project(":core:navigation"))
         implementation(project(":features:episodes:data"))
-        implementation(project(":features:episodes:presentation"))
         implementation(libs.bundles.compose.common)
         implementation(libs.bundles.koin.common)
-        implementation(libs.bundles.kotlinx.common)
     }
 )
 

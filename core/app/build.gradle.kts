@@ -4,7 +4,6 @@ plugins {
     id("dev.xnative.kmp-library")
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
-    kotlin("plugin.serialization") version libs.versions.kotlin.get()
 }
 
 kmpLibrary(

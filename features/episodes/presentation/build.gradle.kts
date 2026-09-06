@@ -5,7 +5,6 @@ plugins {
     id("dev.xnative.kmp-library")
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
-    kotlin("plugin.serialization") version libs.versions.kotlin.get()
 }
 
 kmpLibrary(
@@ -15,7 +14,6 @@ kmpLibrary(
         implementation(project(":core:domain"))
         implementation(project(":core:presentation"))
         implementation(project(":features:episodes:domain"))
-        implementation(project(":features:episodes:navigation"))
 
         implementation(libs.navigation3.ui)
 

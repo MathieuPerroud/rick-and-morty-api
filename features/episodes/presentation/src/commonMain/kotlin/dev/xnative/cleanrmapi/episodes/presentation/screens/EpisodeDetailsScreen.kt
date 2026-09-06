@@ -31,9 +31,7 @@ import dev.xnative.cleanrmapi.presentation.navigation.NavScreen
 import dev.xnative.cleanrmapi.presentation.composables.Screen as BindScreen
 import dev.xnative.cleanrmapi.presentation.theme.PrimaryColor
 import dev.xnative.cleanrmapi.presentation.theme.SurfaceColor
-import kotlinx.serialization.Serializable
 
-@Serializable
 data class EpisodeDetailsScreen(val episodeId: Int) : NavScreen {
 
     /**
