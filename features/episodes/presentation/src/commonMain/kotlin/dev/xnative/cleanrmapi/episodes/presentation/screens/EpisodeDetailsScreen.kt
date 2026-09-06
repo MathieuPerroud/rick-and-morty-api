@@ -28,7 +28,6 @@ import dev.xnative.cleanrmapi.presentation.composables.BackArrow
 import dev.xnative.cleanrmapi.presentation.composables.CharacterCard
 import dev.xnative.cleanrmapi.presentation.composables.PreviewContent
 import dev.xnative.cleanrmapi.presentation.navigation.NavScreen
-import dev.xnative.cleanrmapi.presentation.localproviders.LocalRouterProvider
 import dev.xnative.cleanrmapi.presentation.composables.Screen as BindScreen
 import dev.xnative.cleanrmapi.presentation.theme.PrimaryColor
 import dev.xnative.cleanrmapi.presentation.theme.SurfaceColor
@@ -55,15 +54,18 @@ data class EpisodeDetailsScreen(val episodeId: Int) : NavScreen {
     @Composable
     override fun MainComponent(modifier: Modifier) {
 
-        val router = LocalRouterProvider.current
+        val episodeDetailsViewModel = viewModel { EpisodeDetailsViewModel(episodeId) }
+
+        val closeEpisode = { episodeDetailsViewModel.handleAction(EpisodeDetailsAction.ClickedBack) }
 
         BindScreen(
-            viewModel = viewModel { EpisodeDetailsViewModel(episodeId) }
+            viewModel = episodeDetailsViewModel,
+            onBack = closeEpisode
         ) { state, viewModel ->
 
             Content(
                 state = state,
-                onClickBack = router::navigateBack,
+                onClickBack = closeEpisode,
                 onAction = viewModel::handleAction
             )
 

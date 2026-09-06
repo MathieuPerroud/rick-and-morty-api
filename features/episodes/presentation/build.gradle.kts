@@ -13,9 +13,7 @@ kmpLibrary(
         implementation(project.dependencies.platform(libs.koin.bom))
 
         implementation(project(":core:domain"))
-        implementation(project(":core:navigation"))
         implementation(project(":core:presentation"))
-        implementation(project(":features:characters:navigation"))
         implementation(project(":features:episodes:domain"))
         implementation(project(":features:episodes:navigation"))
 

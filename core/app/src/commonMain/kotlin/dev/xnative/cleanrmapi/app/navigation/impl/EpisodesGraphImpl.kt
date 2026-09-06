@@ -1,4 +1,4 @@
-package dev.xnative.cleanrmapi.episodes.presentation.navigation
+package dev.xnative.cleanrmapi.app.navigation.impl
 
 import androidx.navigation3.runtime.NavKey
 import dev.xnative.cleanrmapi.episodes.navigation.EpisodesGraph

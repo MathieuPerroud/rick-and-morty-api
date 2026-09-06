@@ -15,6 +15,8 @@ kmpLibrary(
         implementation(project(":core:navigation"))
         implementation(project(":core:presentation"))
         implementation(project(":features:episodes:api"))
+        implementation(project(":features:episodes:presentation"))
+        implementation(project(":features:characters:presentation"))
         implementation(project(":features:characters:api"))
         implementation(project(":features:episodes:navigation"))
         implementation(project(":features:characters:navigation"))

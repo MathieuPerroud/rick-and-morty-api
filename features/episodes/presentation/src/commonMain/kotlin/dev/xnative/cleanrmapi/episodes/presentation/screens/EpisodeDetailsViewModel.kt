@@ -1,8 +1,8 @@
 package dev.xnative.cleanrmapi.episodes.presentation.screens
 
-import dev.xnative.cleanrmapi.characters.navigation.CharactersNavigation
 import dev.xnative.cleanrmapi.domain.character.models.Character
 import dev.xnative.cleanrmapi.domain.episode.usecases.GetEpisodeWithCharacters
+import dev.xnative.cleanrmapi.episodes.presentation.navigation.EpisodesNavigation
 import dev.xnative.cleanrmapi.presentation.ViewModel
 import org.koin.core.component.inject
 
@@ -11,15 +11,17 @@ import org.koin.core.component.inject
  */
 sealed interface EpisodeDetailsAction {
     data class SelectedCharacter(val character: Character) : EpisodeDetailsAction
+
+    data object ClickedBack : EpisodeDetailsAction
 }
 
 /**
- * ViewModel loading episode details and delegating cross-feature navigation.
+ * ViewModel loading episode details and expressing its navigation as intentions.
  */
 class EpisodeDetailsViewModel(episodeId: Int) :
     ViewModel<EpisodeDetailsState>(EpisodeDetailsState.Loading) {
 
-    private val charactersNavigator: CharactersNavigation by inject()
+    private val navigation: EpisodesNavigation by inject()
 
     init {
 
@@ -51,12 +53,13 @@ class EpisodeDetailsViewModel(episodeId: Int) :
     fun handleAction(action: EpisodeDetailsAction) {
         when (action) {
             is EpisodeDetailsAction.SelectedCharacter -> selectedCharacter(action.character)
+            EpisodeDetailsAction.ClickedBack -> navigation.closeEpisodeDetails()
         }
     }
 
 
     private fun selectedCharacter(character: Character) =
-        charactersNavigator.showCharacterDetails(character.id)
+        navigation.openCharacterDetails(character.id)
 
 }
 

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import dev.xnative.cleanrmapi.app.navigation.impl.navigationModule
 import dev.xnative.cleanrmapi.app.router.AppRouter
 import dev.xnative.cleanrmapi.characters.navigation.CharactersNavigation
 import dev.xnative.cleanrmapi.navigation.Router
@@ -57,6 +58,7 @@ class AppViewModel :
 
     init {
         loadKoinModules(routerModule)
+        loadKoinModules(navigationModule)
 
 //        _state.update {
 //            it.copy(
@@ -79,6 +81,7 @@ class AppViewModel :
     }
 
     override fun onCleared() {
+        unloadKoinModules(navigationModule)
         unloadKoinModules(routerModule)
         super.onCleared()
     }
