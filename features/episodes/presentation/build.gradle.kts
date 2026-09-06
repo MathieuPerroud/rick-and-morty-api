@@ -18,7 +18,6 @@ kmpLibrary(
         implementation(libs.navigation3.ui)
 
         implementation(libs.bundles.koin.common)
-        implementation(libs.bundles.kotlinx.common)
 
         implementation(libs.bundles.coil.common)
 
