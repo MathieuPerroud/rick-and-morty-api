@@ -20,6 +20,7 @@ import dev.xnative.cleanrmapi.presentation.navigation.NavScreen
 import dev.xnative.cleanrmapi.presentation.composables.BackArrow
 import dev.xnative.cleanrmapi.presentation.composables.PreviewContent
 import dev.xnative.cleanrmapi.presentation.composables.Screen
+import dev.xnative.cleanrmapi.presentation.localproviders.LocalRouterProvider
 import kotlinx.serialization.Serializable
 
 /**
@@ -44,9 +45,11 @@ data class CharacterDetailsScreen(val characterId: Int) : NavScreen {
      */
     @Composable
     override fun MainComponent(modifier: Modifier) {
+        val router = LocalRouterProvider.current
+
         Screen(
             viewModel = viewModel { CharacterDetailsViewModel(characterId = characterId) }
-        ) { router, uiState, viewModel ->
+        ) { uiState, viewModel ->
             Content(
                 uiState = uiState,
                 onClickBack = router::navigateBack,

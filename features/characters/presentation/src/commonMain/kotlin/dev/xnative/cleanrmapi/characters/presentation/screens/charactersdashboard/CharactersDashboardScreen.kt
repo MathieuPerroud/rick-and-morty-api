@@ -51,7 +51,7 @@ data object CharactersDashboardScreen : NavScreen {
             viewModel = viewModel {
                 CharactersDashboardViewModel()
             }
-        ) { _, uiState, viewModel ->
+        ) { uiState, viewModel ->
             Content(
                 uiState = uiState,
                 onAction = viewModel::handleAction,

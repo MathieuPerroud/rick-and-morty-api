@@ -42,7 +42,7 @@ data object CharactersListScreen : NavScreen {
 
         Screen(
             viewModel = viewModel { CharactersListViewModel() }
-        ) { _, uiState, viewModel ->
+        ) { uiState, viewModel ->
 
 
             Content(
